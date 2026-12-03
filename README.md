@@ -65,3 +65,7 @@ Eight test cases cover the known optimum and replica accounting; capacity/latenc
 - `tests/test_engine.py`: independent correctness checks.
 
 This personal prototype does not establish legal compliance and has not been validated for production deployment.
+
+## License
+
+MIT. See `LICENSE`.
