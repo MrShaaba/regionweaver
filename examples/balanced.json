@@ -1,0 +1,103 @@
+{
+  "regions": [
+    {
+      "id": "north-a",
+      "label": "Aurora North A",
+      "jurisdiction": "Fictional North",
+      "fault_domain": "north-a",
+      "capacity": 70,
+      "unit_cost_cents": 7
+    },
+    {
+      "id": "north-b",
+      "label": "Aurora North B",
+      "jurisdiction": "Fictional North",
+      "fault_domain": "north-b",
+      "capacity": 55,
+      "unit_cost_cents": 9
+    },
+    {
+      "id": "coast-a",
+      "label": "Tidal Coast A",
+      "jurisdiction": "Fictional Coast",
+      "fault_domain": "coast-a",
+      "capacity": 80,
+      "unit_cost_cents": 5
+    },
+    {
+      "id": "coast-b",
+      "label": "Tidal Coast B",
+      "jurisdiction": "Fictional Coast",
+      "fault_domain": "coast-b",
+      "capacity": 60,
+      "unit_cost_cents": 6
+    }
+  ],
+  "workloads": [
+    {
+      "id": "checkout",
+      "demand": 20,
+      "replicas": 2,
+      "allowed_regions": [
+        "north-a",
+        "north-b",
+        "coast-a",
+        "coast-b"
+      ]
+    },
+    {
+      "id": "accounts",
+      "demand": 25,
+      "replicas": 2,
+      "allowed_regions": [
+        "north-a",
+        "north-b"
+      ]
+    },
+    {
+      "id": "analytics",
+      "demand": 35,
+      "replicas": 1,
+      "allowed_regions": [
+        "north-a",
+        "north-b",
+        "coast-a",
+        "coast-b"
+      ]
+    }
+  ],
+  "latency_ms": [
+    [
+      0,
+      12,
+      85,
+      90
+    ],
+    [
+      12,
+      0,
+      80,
+      88
+    ],
+    [
+      85,
+      80,
+      0,
+      15
+    ],
+    [
+      90,
+      88,
+      15,
+      0
+    ]
+  ],
+  "dependencies": [
+    {
+      "from": "checkout",
+      "to": "accounts",
+      "max_latency_ms": 25
+    }
+  ],
+  "node_budget": 300000
+}
